@@ -1,4 +1,4 @@
-# GitHub Traffic Long-Term History
+# GitHub Traffic Long-Term History Reports
 
 Keeps a daily record of your repository's traffic, so you can report on it beyond GitHub's 14-day limit.
 

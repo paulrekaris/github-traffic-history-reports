@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "GitHub Traffic Long-Term History"
+title: "GitHub Traffic Long-Term History Reports"
 type: software
 authors:
   - family-names: "Rekaris"
     given-names: "Paul"
     orcid: "https://orcid.org/0009-0000-1338-9578"
-repository-code: "https://github.com/paulrekaris/github-traffic-long-term-history"
+repository-code: "https://github.com/paulrekaris/github-traffic-long-term-history-reports"
 license: MIT
 abstract: "A daily archive of GitHub repository traffic data, kept beyond GitHub's 14-day limit."

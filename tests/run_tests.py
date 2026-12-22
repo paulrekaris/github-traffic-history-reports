@@ -341,7 +341,7 @@ def render(env_note):
              "Reproduce with `python tests/run_tests.py` from the repository root.", "",
              "| ID | Test | Expected | Observed | Result |", "|---|---|---|---|---|"]
     for r in RESULTS:
-        esc = lambda s: str(s).replace(TMP[0], "<tmp>").replace("|", "\\|").replace("\n", " ")
+        esc = lambda s: str(s).replace(TMP[0], "<tmp>").replace(ROOT, "<repo>").replace("|", "\\|").replace("\n", " ")
         lines.append(f"| {r['id']} | {esc(r['name'])} | {esc(r['expected'])} | {esc(r['observed'])} | {r['status']} |")
     return "\n".join(lines) + "\n"
 

@@ -144,7 +144,7 @@ def weekly_table(cal, weeks):
 
 
 def weekday_table(cal):
-    g = cal.groupby(cal.index.dayofweek)[["views", "clones"]].mean()
+    g = cal.groupby(cal.index.day_of_week)[["views", "clones"]].mean()
     g = g.reindex(range(7))
     g.index = DAY_NAMES
     g.index.name = "Day"
