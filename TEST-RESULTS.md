@@ -1,6 +1,6 @@
 # Test results
 
-Run on 22 December 2026 against commit `d59a0af`. This file was added in the commit after it.
+Run on 22 December 2026 against commit `d2c0463`. This file was updated in the commit after it.
 
 **29 of 29 tests passed in each of three environments.**
 
@@ -27,6 +27,7 @@ All runs were on Linux. The workflow uses Python 3.12. The older-library run use
 | T13 | An invalid `timezone` setting stopped the collector with a stack trace. | It now exits with a message naming the setting and giving valid examples. |
 | T26 | Four settings in `config.json` (`settle_days`, `top_referrers`, `top_paths`, `exclude_referrers`) were not explained in the README. | They are now documented. |
 | T28 | The content check flagged the test file itself, because it holds the patterns it searches for. | This was a fault in the test, not the tool. The test file is now skipped. |
+| T15, T22 | pandas 3.1 printed a deprecation warning for `DatetimeIndex.dayofweek` in the report builder. It did not fail the tests, but a later pandas release will remove it. | Changed to `day_of_week`, which also works in pandas 2.2.3. |
 | T27 | The file-list check flagged `.gitignore`, which the README outline does not list. | Also a fault in the test. That one housekeeping file is now skipped. |
 
 Two further defects were found and fixed while the report builder was first being written, before the formal tests existed: a crash when listing newly seen referrers (a date type error), and table headings that read "index" in the weekly and day-of-week tables.
@@ -40,7 +41,7 @@ Two further defects were found and fixed while the report builder was first bein
 | T03 | Second run on the same day changes nothing | Exit 0; message 'already exists'; no file changed | exit 0; message shown: True; files unchanged: True | PASS |
 | T04 | Next day appends a row and updates totals | 2 rows; 'Days tracked: 2' | 2 rows; days tracked line present: True | PASS |
 | T05 | Missing token | Exit 1; message names TRAFFIC_TOKEN | exit 1; TRAFFIC_TOKEN is not set | PASS |
-| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:37237/repos/o/r/; CSV files: none | PASS |
+| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:39897/repos/o/r/; CSV files: none | PASS |
 | T07 | tracked_repo not in owner/name form | Exit 1; message names tracked_repo | exit 1; config.json: tracked_repo must be set as owner/name | PASS |
 | T08 | API has no entry for the day to record | Exit 0; row written with blank figures; WARNING in summary | exit 0; blank figure: True; warning: True | PASS |
 | T09 | API data ends earlier than expected | WARNING 'traffic data ends' in summary | exit 0; warning: True | PASS |
@@ -49,19 +50,19 @@ Two further defects were found and fixed while the report builder was first bein
 | T12 | Custom referrer list replaces the example | Only Search: google.com | {"Search": [{"referrer": "google.com", "count": 2}]} | PASS |
 | T13 | Invalid timezone in config | Exit 1 with a readable message (not a stack trace) | exit 1; stack trace shown: False; last line: config.json: timezone 'Not/AZone' is not a valid time zone name, for example Australia/Mel | PASS |
 | T14 | Report with no data | Exit 0; message 'No traffic data yet' | exit 0; No traffic data yet. Nothing to report. | PASS |
-| T15 | Report on 80 days of test data | Exit 0; .md, .html and latest.html written; '77 of 80 days' | exit 0; files: latest.html, report_2026-12.html, report_2026-12.md; Report written to <tmp>/synth/reports (77 of 80 days recorded) /home/claude/github-traffic-long-term-history/report.py:147: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.   g = cal.groupby(cal.index.dayofweek)[["views", "clones"]].mean() | PASS |
+| T15 | Report on 80 days of test data | Exit 0; .md, .html and latest.html written; '77 of 80 days' | exit 0; files: latest.html, report_2026-12.html, report_2026-12.md; Report written to <tmp>/synth/reports (77 of 80 days recorded) | PASS |
 | T16 | Spikes found on the planted days | Views spike Mon 30 Nov 2026; clones spike Tue 03 Nov 2026 | views spike listed: True; clones spike listed: True | PASS |
 | T17 | Missing days listed exactly | 2026-10-21, 2026-10-22, 2026-11-15 | 2026-10-21, 2026-10-22, 2026-11-15 | PASS |
 | T18 | Monthly view totals equal an independent sum of the CSV | {"2026-10": 919, "2026-11": 984, "2026-12": 519} | {"2026-10": 919, "2026-11": 984, "2026-12": 519} | PASS |
 | T19 | HTML report is self-contained | 3 embedded charts; no external links or scripts | 3 charts; external references: 0; script tags: 0 | PASS |
 | T20 | Referrer first seen | news.example.com first seen 2026-11-22 | news.example.com first seen 2026-11-22 | PASS |
 | T21 | Spike setting changes the result | With spike_multiple 10, no spikes listed | views spike listed: False | PASS |
-| T22 | Report on a single day of data | Exit 0; '1 of 1 days recorded' | exit 0; Report written to <tmp>/one/reports (1 of 1 days recorded) /home/claude/github-traffic-long-term-history/report.py:147: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.   g = cal.groupby(cal.index.dayofweek)[["views", "clones"]].mean() | PASS |
-| T23 | Report when the only row has blank figures | Exit 0 (no crash) | exit 0;   g = cal.groupby(cal.index.dayofweek)[["views", "clones"]].mean() | PASS |
+| T22 | Report on a single day of data | Exit 0; '1 of 1 days recorded' | exit 0; Report written to <tmp>/one/reports (1 of 1 days recorded) | PASS |
+| T23 | Report when the only row has blank figures | Exit 0 (no crash) | exit 0; Report written to <tmp>/gapday/reports (0 of 1 days recorded) | PASS |
 | T24 | Workflow file is valid YAML with a five-field schedule | Parses; 5 cron fields | cron '5 11 * * *' | PASS |
 | T25 | Every secret the workflow uses is documented in the README | No secret missing | secrets: EMAIL_FROM, EMAIL_PASSWORD, EMAIL_TO, EMAIL_USERNAME, SMTP_PORT, SMTP_SERVER, TRAFFIC_TOKEN; missing: none | PASS |
 | T26 | Every setting in config.json is documented in the README | No setting missing | settings: 15; missing: none | PASS |
-| T27 | Every top-level file is named in the README outline | No file unlisted | files: 10; unlisted: none | PASS |
+| T27 | Every top-level file is named in the README outline | No file unlisted | files: 11; unlisted: none | PASS |
 | T28 | No em dashes, email addresses or project-specific text in tracked files (other than this test file) | None found | none found | PASS |
 | T29 | Real GitHub API (api.github.com) with a token that has no traffic access to the repository | Exit 1; GitHub's 403 is reported clearly; nothing written | exit 1; API request failed: 403 Client Error: Forbidden for url: https://api.github.com/repos/octocat/Hello-World/traf | PASS |
 
