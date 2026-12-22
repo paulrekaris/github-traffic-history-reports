@@ -349,6 +349,21 @@ def test_files():
     record("T28", "No em dashes, email addresses or project-specific text in tracked files (other than this test file)", "None found", f"{bad or 'none found'}", not bad)
 
 
+    # README links: every relative link resolves, and every in-page link matches a heading
+    links = re.findall(r"\]\(([^)\s]+)\)", readme)
+    heads = {re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-") for h in re.findall(r"^#+ (.+)$", readme, re.M)}
+    broken = []
+    for l in links:
+        if l.startswith(("http://", "https://", "mailto:")):
+            continue
+        if l.startswith("#"):
+            if l[1:] not in heads:
+                broken.append(l)
+        elif not os.path.exists(os.path.join(ROOT, l.split("#")[0])):
+            broken.append(l)
+    record("T36", "Every relative link and in-page link in the README resolves",
+           "No broken link", f"links checked: {sum(1 for l in links if not l.startswith('http'))}; broken: {broken or 'none'}", not broken)
+
 def test_samples(tmp):
     ex = os.path.join(ROOT, "examples")
     rep = open(os.path.join(ex, "sample-report.html"), encoding="utf-8").read()

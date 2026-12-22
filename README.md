@@ -8,6 +8,8 @@
 
 Keeps a daily record of your repository's traffic, so you can report on it beyond GitHub's 14-day limit.
 
+See a [sample report](examples/sample-report.html), a [sample daily summary](examples/sample-summary.txt) and [screenshots](#what-the-output-looks-like). All sample figures are invented.
+
 ## Contents
 
 - [Purpose](#purpose)
@@ -55,11 +57,11 @@ A daily, exportable record in plain CSV files, with a readable summary each day.
 - Daily clones, views, unique visitors and unique cloners.
 - Daily snapshot of stars, forks and watchers.
 - Top referrers and most-viewed pages, with referrers grouped into categories you can edit.
-- A daily text summary with 7- and 14-day averages, all-time totals, peaks and milestones.
+- A daily text summary with 7- and 14-day averages, all-time totals, peaks and milestones ([sample](examples/sample-summary.txt)).
 - Warnings in the summary when GitHub's data is missing or ends early.
 - An optional email summary and failure alert, through any SMTP provider.
 - A raw JSON backup of each day's API response.
-- **Enhanced report** (`report.py`), built from your own history each day as a self-contained HTML page and a markdown file:
+- **Enhanced report** (`report.py`), built from your own history each day as a self-contained HTML page and a markdown file ([sample](examples/sample-report.html), [screenshots](#what-the-output-looks-like)):
   - Monthly and weekly totals with the change from the previous month.
   - 7-day averages, cumulative growth and day-of-the-week charts.
   - Spike flags, listing the days well above the recent median so you can match them to a post, release or citation.
@@ -171,6 +173,18 @@ Manual check:
 https://github.com/example-owner/example-project/graphs/traffic
 ```
 
+**Opening your own report.** GitHub shows an `.html` file as source code, not as a page. To see your report as in the screenshots:
+
+1. In the data repository, open `reports/latest.html`.
+2. Select the download button (Download raw file).
+3. Open the downloaded file in a browser.
+
+The sample works the same way: download [`examples/sample-report.html`](examples/sample-report.html) and open it. The `report_YYYY-MM.md` file shows on GitHub without downloading, but it has tables only and no charts.
+
+<!-- Rendered sample link placeholder. If you turn on GitHub Pages (Settings, Pages, deploy from the main branch, root folder), add this line:
+A rendered copy of the sample is at https://paulrekaris.github.io/github-traffic-history-reports/examples/sample-report.html
+-->
+
 The sample files are rebuilt from invented data by `python examples/make_sample.py`. The three images were captured from `sample-report.html` in a browser.
 
 ## How it works
@@ -192,23 +206,23 @@ Two repositories are used:
 
 | File | What it is |
 |---|---|
-| `README.md` | This file |
-| `LICENSE` | Licence |
-| `CITATION.cff` | How to cite the tool |
-| `export_traffic.py` | The collector: records one day of traffic and writes the daily summary |
-| `report.py` | The report builder: reads the history and writes the enhanced report |
-| `config.json` | Your settings: tracked repository, data repository, timezone, email and report options |
-| `domains.example.json` | Referrer categories to copy and edit |
-| `requirements.txt` | Python packages |
-| `.github/workflows/traffic-export.yml` | The schedule and steps |
-| `examples/sample-report.html` | A sample report built from invented data |
-| `examples/sample-summary.txt` | A sample daily summary built from invented data |
-| `examples/make_sample.py` | Rebuilds the two sample files from generated data |
-| `examples/sample-config.json` | Neutral settings used to build the samples |
-| `docs/images/` | Screenshots of the sample report, used in this file |
-| `tests/run_tests.py` | The automated tests |
-| `tests/mock_github_api.py` | A local stand-in for GitHub's traffic API, used by the tests |
-| `TEST-RESULTS.md` | The results of the latest test run, with the defects found and what was not tested |
+| [`README.md`](README.md) | This file |
+| [`LICENSE`](LICENSE) | Licence |
+| [`CITATION.cff`](CITATION.cff) | How to cite the tool |
+| [`export_traffic.py`](export_traffic.py) | The collector: records one day of traffic and writes the daily summary |
+| [`report.py`](report.py) | The report builder: reads the history and writes the enhanced report |
+| [`config.json`](config.json) | Your settings: tracked repository, data repository, timezone, email and report options |
+| [`domains.example.json`](domains.example.json) | Referrer categories to copy and edit |
+| [`requirements.txt`](requirements.txt) | Python packages |
+| [`.github/workflows/traffic-export.yml`](.github/workflows/traffic-export.yml) | The schedule and steps |
+| [`examples/sample-report.html`](examples/sample-report.html) | A sample report built from invented data |
+| [`examples/sample-summary.txt`](examples/sample-summary.txt) | A sample daily summary built from invented data |
+| [`examples/make_sample.py`](examples/make_sample.py) | Rebuilds the two sample files from generated data |
+| [`examples/sample-config.json`](examples/sample-config.json) | Neutral settings used to build the samples |
+| [`docs/images/`](docs/images/) | Screenshots of the sample report, used in this file |
+| [`tests/run_tests.py`](tests/run_tests.py) | The automated tests |
+| [`tests/mock_github_api.py`](tests/mock_github_api.py) | A local stand-in for GitHub's traffic API, used by the tests |
+| [`TEST-RESULTS.md`](TEST-RESULTS.md) | The results of the latest test run, with the defects found and what was not tested |
 
 ## Setup
 
@@ -237,7 +251,7 @@ You need a GitHub account with push access to the repository you want to track.
 
 - The run shows a green tick.
 - The data repository now holds `clones.csv`, `views.csv`, `engagement.csv`, `referrers.csv`, `paths.csv`, `LATEST_SUMMARY.txt`, `daily-summaries/`, `json-backups/` and `reports/`.
-- Open `reports/latest.html` in a browser. On the first day it has one row and no trends. It fills out over the following weeks.
+- Download `reports/latest.html` and open it in a browser (see [Opening your own report](#what-the-output-looks-like)). On the first day it has one row and no trends. It fills out over the following weeks.
 - If you set up email, a summary arrives within a few minutes.
 - If the run is red, open the log. A 403 or 404 on the first request means the token cannot access the tracked repository, or `tracked_repo` is misspelt.
 
@@ -278,6 +292,8 @@ The workflow stops working when the token expires. Put the expiry date in your c
 5. **Set the next reminder** for a week before the new expiry date.
 
 ## Enhanced report
+
+See the [sample report](examples/sample-report.html) and the [screenshots](#what-the-output-looks-like).
 
 `report.py` reads the CSV files and writes three files to `reports/` in the data repository: `report_YYYY-MM.md`, `report_YYYY-MM.html` and `latest.html`. The HTML file is self-contained, so you can download it and open it in any browser. To run it by hand:
 
