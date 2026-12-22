@@ -1,8 +1,8 @@
 # Test results
 
-Automated tests were run on 22 December 2026 against commit `651cac7`. A live run on GitHub was made the same evening. This file was updated in the commit after the tests.
+Automated tests were run on 22 December 2026 against commit `651cac7`. Two live runs on GitHub were made the same evening. This file was updated in the commit after the tests.
 
-**31 of 32 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. The live run on GitHub succeeded.
+**31 of 32 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. Both live runs on GitHub succeeded.
 
 | Environment | Python | pandas | matplotlib | Result |
 |---|---|---|---|---|
@@ -25,6 +25,17 @@ All automated runs were on Linux. The workflow uses Python 3.12. The older-libra
 | Files created | `clones.csv`, `views.csv`, `engagement.csv`, `referrers.csv`, `paths.csv`, `LATEST_SUMMARY.txt`, `daily-summaries/`, `json-backups/` (3 files), `reports/` (3 files). The commit was made by `github-actions`. |
 | Day recorded | 20 December 2026 (two days before the run, as set by `settle_days`) |
 | Figures recorded | 360 clones (130 unique), 110 views (3 unique visitors), 0 stars, 0 forks, 1 watcher; 3 referrers; 10 pages |
+
+**Second run, with a renewed token and the latest code**
+
+| Item | Detail |
+|---|---|
+| When | 22 December 2026, about 12:10 UTC (11:10 pm Melbourne time) |
+| How | Started by hand, from the Actions tab, at commit `5ba429b` |
+| Token | The access token had been regenerated with a 30-day expiry and the `TRAFFIC_TOKEN` secret updated, following the renewal steps |
+| Result | Success. The collector called the API, found the day already recorded and exited without changing the CSVs. The report builder then rebuilt the report, which now reads "1 day recorded", and the run committed it to the data repository. |
+
+An earlier re-run of the first run (`e028513`, old code) also succeeded after the token change, but a re-run repeats the old commit. A fresh "Run workflow" uses the latest code.
 
 **Checks made on the live output**
 
@@ -110,7 +121,7 @@ These are untested, so none of them should be assumed to work.
 
 1. **A scheduled run.** The live run was started by hand. The daily schedule has not yet fired for this tool, and GitHub may delay it. A second recorded day is needed to see a row appended and trends begin.
 2. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
-3. **Token renewal.** The renewal steps in the README came from the author's own notes and have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
+3. **Token renewal, as the README words it.** The token was renewed by regenerating it, which is quicker than the README's delete-and-create steps, and the run passed afterwards. The README's own steps have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
 4. **Agreement with GitHub's Traffic page.** The figures match GitHub's API response, not yet the Insights, Traffic page.
 5. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
 6. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
