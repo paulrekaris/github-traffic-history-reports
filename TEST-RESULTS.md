@@ -1,18 +1,46 @@
 # Test results
 
-Run on 22 December 2026 against commit `b485be8`. This file was updated in the commit after it.
+Automated tests were run on 22 December 2026 against commit `651cac7`. A live run on GitHub was made the same evening. This file was updated in the commit after the tests.
 
-**29 of 29 tests passed in each of three environments.**
+**31 of 32 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. The live run on GitHub succeeded.
 
 | Environment | Python | pandas | matplotlib | Result |
 |---|---|---|---|---|
-| Workflow version | 3.12.3 | 3.1.2 | 3.11.2 | 29 of 29 |
-| Newest Python | 3.13.18 | 3.0.5 | 3.11.2 | 29 of 29 |
-| Older libraries | 3.12.3 | 2.2.3 | 3.8.4 | 29 of 29 |
+| Workflow version | 3.12.3 | 3.1.2 | 3.11.2 | 31 of 32 |
+| Newest Python | 3.13.18 | 3.0.5 | 3.11.2 | 31 of 32 |
+| Older libraries | 3.12.3 | 2.2.3 | 3.8.4 | 31 of 32 |
 
-All runs were on Linux. The workflow uses Python 3.12. The older-library run uses the lowest versions that were tested, not the lowest the requirements file allows.
+All automated runs were on Linux. The workflow uses Python 3.12. The older-library run uses the lowest versions that were tested, not the lowest the requirements file allows.
 
-## How the tests work
+## Live run on GitHub
+
+| Item | Detail |
+|---|---|
+| When | 22 December 2026, 11:48 UTC (10:48 pm Melbourne time) |
+| How | Started by hand (workflow_dispatch) in a private copy of the tool |
+| Code | Commit `e028513`: the tool at `6e8fcae` plus a commit changing the settings |
+| Tracked repository | The author's audit repository, which has real traffic |
+| Data repository | A private, new repository holding only the output |
+| Result | Success, in 40 seconds |
+| Files created | `clones.csv`, `views.csv`, `engagement.csv`, `referrers.csv`, `paths.csv`, `LATEST_SUMMARY.txt`, `daily-summaries/`, `json-backups/` (3 files), `reports/` (3 files). The commit was made by `github-actions`. |
+| Day recorded | 20 December 2026 (two days before the run, as set by `settle_days`) |
+| Figures recorded | 360 clones (130 unique), 110 views (3 unique visitors), 0 stars, 0 forks, 1 watcher; 3 referrers; 10 pages |
+
+**Checks made on the live output**
+
+1. **The recorded figures equal GitHub's raw response.** The 20 December entry in the saved API response (`json-backups`) is 360 clones, 130 unique, and 110 views, 3 unique. The row written to the CSV is the same.
+2. **They also equal an earlier record.** The author's older traffic workflow saved the API response on 21 December. Its 20 December entry is the same: 360 clones, 130 unique, 110 views, 3 unique. Both records come from the same GitHub API, so this shows the new tool agrees with the old one. It is not a check against the figures on GitHub's Traffic page, which has not yet been done.
+3. **The report opens and reads correctly** with one day of data, after the chart fix below.
+
+**Defect found by the live run**
+
+With one day of data, the two line charts in the report were blank and their date axes ran across four years. A single point has no line to draw. The charts now mark points, pad the date axis for short histories, and start the vertical axis at zero. Three tests (T30 to T32) cover this. The report also said "1 days recorded", which now reads "1 day recorded".
+
+**Gap in the instructions found by the live run**
+
+The setup step said to edit `config.json` but not where to do that on GitHub. The person following the steps had to ask. The README now says to select the file, select the pencil icon and commit to the main branch.
+
+## How the automated tests work
 
 - A local program (`tests/mock_github_api.py`) imitates GitHub's traffic API. It returns 14 days of clones and views, referrers, pages and repository counts, and can be set to leave out days, end early, return empty lists or refuse every request.
 - The collector and report builder are run as a user would run them, as separate processes, and their files are checked.
@@ -20,19 +48,26 @@ All runs were on Linux. The workflow uses Python 3.12. The older-library run use
 - Monthly totals in the report (T18) are checked against a separate sum of the CSV file, not against the report's own code.
 - Run the tests yourself with `python tests/run_tests.py`. They need `pandas`, `requests`, `matplotlib` and `pyyaml`, and no token or network access.
 
+## The one failing test (T28)
+
+T28 checks that no tracked file contains project-specific text. It fails because `config.json` currently holds the settings used for the live run, which name the author's audit repository. This is expected while the live test continues. `config.json` must be reset to the neutral values before the repository is made public. T28 should then pass.
+
 ## Defects found
 
 | Found by | Defect | Fix |
 |---|---|---|
+| Live run | Line charts blank, and date axis spanning four years, with one day of data | Points marked, axis padded and starting at zero (tests T30 to T32) |
+| Live run | "1 days recorded" in the report | Singular form used |
+| Live run | README did not say where to edit `config.json` on GitHub | Instruction added |
 | T13 | An invalid `timezone` setting stopped the collector with a stack trace. | It now exits with a message naming the setting and giving valid examples. |
 | T26 | Four settings in `config.json` (`settle_days`, `top_referrers`, `top_paths`, `exclude_referrers`) were not explained in the README. | They are now documented. |
-| T28 | The content check flagged the test file itself, because it holds the patterns it searches for. | This was a fault in the test, not the tool. The test file is now skipped. |
 | T15, T22 | pandas 3.1 printed a deprecation warning for `DatetimeIndex.dayofweek` in the report builder. It did not fail the tests, but a later pandas release will remove it. | Changed to `day_of_week`, which also works in pandas 2.2.3. |
-| T27 | The file-list check flagged `.gitignore`, which the README outline does not list. | Also a fault in the test. That one housekeeping file is now skipped. |
+| T27 | The file-list check flagged `.gitignore`, which the README outline does not list. | A fault in the test. That one housekeeping file is now skipped. |
+| T28 (first run) | The content check flagged the test file itself, because it holds the patterns it searches for. | A fault in the test. The test file is now skipped. |
 
 Two further defects were found and fixed while the report builder was first being written, before the formal tests existed: a crash when listing newly seen referrers (a date type error), and table headings that read "index" in the weekly and day-of-week tables.
 
-## Results (Python 3.12.3, pandas 3.1.2)
+## Automated results (Python 3.12.3, pandas 3.1.2)
 
 | ID | Test | Expected | Observed | Result |
 |---|---|---|---|---|
@@ -41,7 +76,7 @@ Two further defects were found and fixed while the report builder was first bein
 | T03 | Second run on the same day changes nothing | Exit 0; message 'already exists'; no file changed | exit 0; message shown: True; files unchanged: True | PASS |
 | T04 | Next day appends a row and updates totals | 2 rows; 'Days tracked: 2' | 2 rows; days tracked line present: True | PASS |
 | T05 | Missing token | Exit 1; message names TRAFFIC_TOKEN | exit 1; TRAFFIC_TOKEN is not set | PASS |
-| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:44181/repos/o/r/; CSV files: none | PASS |
+| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:44663/repos/o/r/; CSV files: none | PASS |
 | T07 | tracked_repo not in owner/name form | Exit 1; message names tracked_repo | exit 1; config.json: tracked_repo must be set as owner/name | PASS |
 | T08 | API has no entry for the day to record | Exit 0; row written with blank figures; WARNING in summary | exit 0; blank figure: True; warning: True | PASS |
 | T09 | API data ends earlier than expected | WARNING 'traffic data ends' in summary | exit 0; warning: True | PASS |
@@ -57,30 +92,33 @@ Two further defects were found and fixed while the report builder was first bein
 | T19 | HTML report is self-contained | 3 embedded charts; no external links or scripts | 3 charts; external references: 0; script tags: 0 | PASS |
 | T20 | Referrer first seen | news.example.com first seen 2026-11-22 | news.example.com first seen 2026-11-22 | PASS |
 | T21 | Spike setting changes the result | With spike_multiple 10, no spikes listed | views spike listed: False | PASS |
-| T22 | Report on a single day of data | Exit 0; '1 of 1 days recorded' | exit 0; Report written to <tmp>/one/reports (1 of 1 days recorded) | PASS |
-| T23 | Report when the only row has blank figures | Exit 0 (no crash) | exit 0; Report written to <tmp>/gapday/reports (0 of 1 days recorded) | PASS |
+| T22 | Report on a single day of data | Exit 0; '1 of 1 days recorded' | exit 0; Report written to <tmp>/one/reports (1 of 1 day recorded) | PASS |
+| T23 | Report when the only row has blank figures | Exit 0 (no crash) | exit 0; Report written to <tmp>/gapday/reports (0 of 1 day recorded) | PASS |
+| T30 | Line charts are readable with one day of data | Date axis spans 10 days or fewer; points are marked | daily chart spans 6 days, cumulative chart 6 days; markers: ['None', 'o'] | PASS |
+| T31 | Line charts are readable with five days of data | Date axis spans 10 days or fewer; points are marked | daily chart spans 10 days, cumulative chart 10 days; markers: ['None', 'o'] | PASS |
+| T32 | Line charts with 60 days of data are drawn as plain lines | Axis spans about the data (60 to 70 days); no point markers | axis spans 65 days; markers: ['None'] | PASS |
 | T24 | Workflow file is valid YAML with a five-field schedule | Parses; 5 cron fields | cron '5 11 * * *' | PASS |
 | T25 | Every secret the workflow uses is documented in the README | No secret missing | secrets: EMAIL_FROM, EMAIL_PASSWORD, EMAIL_TO, EMAIL_USERNAME, SMTP_PORT, SMTP_SERVER, TRAFFIC_TOKEN; missing: none | PASS |
 | T26 | Every setting in config.json is documented in the README | No setting missing | settings: 15; missing: none | PASS |
 | T27 | Every top-level file is named in the README outline | No file unlisted | files: 11; unlisted: none | PASS |
-| T28 | No em dashes, email addresses or project-specific text in tracked files (other than this test file) | None found | none found | PASS |
+| T28 | No em dashes, email addresses or project-specific text in tracked files (other than this test file) | None found | ['config.json (personal or project-specific text)'] | FAIL |
 | T29 | Real GitHub API (api.github.com) with a token that has no traffic access to the repository | Exit 1; GitHub's 403 is reported clearly; nothing written | exit 1; API request failed: 403 Client Error: Forbidden for url: https://api.github.com/repos/octocat/Hello-World/traf | PASS |
 
 ## What has not been tested
 
 These are untested, so none of them should be assumed to work.
 
-1. **A full run in GitHub Actions.** The schedule, the checkout of the data repository, the commit and push to it, and the report step have not run on GitHub. The workflow file has been checked only for valid YAML and a five-field schedule.
-2. **The success path against real GitHub traffic data.** Test T29 reached the real GitHub API and confirmed that a refusal (403) is reported clearly. The token available for the test had no traffic access, so it could not return traffic data. The tests rely on GitHub's documented response format, and on an earlier version of the workflow that has run daily on the author's own repository.
-3. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
-4. **Token creation and renewal.** The steps in the README were taken from the author's own renewal notes and have not been followed by someone new to the tool. The README tells users to tick `workflow` as well as `repo`, and it has not been checked that `workflow` is needed.
-5. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
-6. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
-7. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
-8. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
-9. **The one-run-at-a-time setting** in the workflow.
-10. **The instructions as a whole.** No one other than the author has set the tool up from the README.
+1. **A scheduled run.** The live run was started by hand. The daily schedule has not yet fired for this tool, and GitHub may delay it. A second recorded day is needed to see a row appended and trends begin.
+2. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
+3. **Token renewal.** The renewal steps in the README came from the author's own notes and have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
+4. **Agreement with GitHub's Traffic page.** The figures match GitHub's API response, not yet the Insights, Traffic page.
+5. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
+6. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
+7. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
+8. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
+9. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
+10. **The one-run-at-a-time setting** in the workflow.
 
-## Next step
+## Next steps
 
-The remaining items need a live run: a private data repository, a copy of the tool, and an access token that can read traffic on a repository the owner can push to. Results of that run should be added to this file.
+Let the schedule run for at least two days and add the results here. Then compare one day's figures with GitHub's Traffic page, test email if it is wanted, and reset `config.json` to the neutral values before the repository is made public.
