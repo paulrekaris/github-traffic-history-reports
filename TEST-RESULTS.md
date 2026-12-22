@@ -41,7 +41,8 @@ An earlier re-run of the first run (`e028513`, old code) also succeeded after th
 
 1. **The recorded figures equal GitHub's raw response.** The 20 December entry in the saved API response (`json-backups`) is 360 clones, 130 unique, and 110 views, 3 unique. The row written to the CSV is the same.
 2. **They also equal an earlier record.** The author's older traffic workflow saved the API response on 21 December. Its 20 December entry is the same: 360 clones, 130 unique, 110 views, 3 unique. Both records come from the same GitHub API, so this shows the new tool agrees with the old one. It is not a check against the figures on GitHub's Traffic page, which has not yet been done.
-3. **The report opens and reads correctly** with one day of data, after the chart fix below.
+3. **They match GitHub's own Traffic page.** On the evening of 22 December the author read the 20 December bars on the audit repository's Insights, Traffic page. The clone and visitor figures matched the recorded 360 clones (130 unique) and 110 views (3 unique). This was a manual check, made by hand on that page and reported as matching.
+4. **The report opens and reads correctly** with one day of data, after the chart fix below.
 
 **Defect found by the live run**
 
@@ -122,14 +123,13 @@ These are untested, so none of them should be assumed to work.
 1. **A scheduled run.** The live run was started by hand. The daily schedule has not yet fired for this tool, and GitHub may delay it. A second recorded day is needed to see a row appended and trends begin.
 2. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
 3. **Token renewal, as the README words it.** The token was renewed by regenerating it, which is quicker than the README's delete-and-create steps, and the run passed afterwards. The README's own steps have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
-4. **Agreement with GitHub's Traffic page.** The figures match GitHub's API response, not yet the Insights, Traffic page.
-5. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
-6. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
-7. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
-8. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
-9. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
-10. **The one-run-at-a-time setting** in the workflow.
+4. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
+5. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
+6. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
+7. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
+8. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
+9. **The one-run-at-a-time setting** in the workflow.
 
 ## Next steps
 
-Let the schedule run for at least two days and add the results here. Then compare one day's figures with GitHub's Traffic page, test email if it is wanted, and reset `config.json` to the neutral values before the repository is made public.
+Let the schedule run for at least two days and add the results here. Then test email if it is wanted, and reset `config.json` to the neutral values before the repository is made public.
