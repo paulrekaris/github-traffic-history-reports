@@ -1,6 +1,6 @@
 # Test results
 
-Run on 22 December 2026 against commit `d2c0463`. This file was updated in the commit after it.
+Run on 22 December 2026 against commit `b485be8`. This file was updated in the commit after it.
 
 **29 of 29 tests passed in each of three environments.**
 
@@ -41,7 +41,7 @@ Two further defects were found and fixed while the report builder was first bein
 | T03 | Second run on the same day changes nothing | Exit 0; message 'already exists'; no file changed | exit 0; message shown: True; files unchanged: True | PASS |
 | T04 | Next day appends a row and updates totals | 2 rows; 'Days tracked: 2' | 2 rows; days tracked line present: True | PASS |
 | T05 | Missing token | Exit 1; message names TRAFFIC_TOKEN | exit 1; TRAFFIC_TOKEN is not set | PASS |
-| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:39897/repos/o/r/; CSV files: none | PASS |
+| T06 | API refuses the token (403) | Exit 1; clear message; no CSV written | exit 1; API request failed: 403 Client Error: Forbidden for url: http://127.0.0.1:44181/repos/o/r/; CSV files: none | PASS |
 | T07 | tracked_repo not in owner/name form | Exit 1; message names tracked_repo | exit 1; config.json: tracked_repo must be set as owner/name | PASS |
 | T08 | API has no entry for the day to record | Exit 0; row written with blank figures; WARNING in summary | exit 0; blank figure: True; warning: True | PASS |
 | T09 | API data ends earlier than expected | WARNING 'traffic data ends' in summary | exit 0; warning: True | PASS |
