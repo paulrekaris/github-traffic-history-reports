@@ -1,8 +1,8 @@
 {
-  "tracked_repo": "owner/repository-to-track",
-  "data_repo": "owner/data-repository",
+  "tracked_repo": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit",
+  "data_repo": "paulrekaris/traffic-test-data",
   "report_title": "GitHub Traffic Summary",
-  "timezone": "UTC",
+  "timezone": "Australia/Melbourne",
   "settle_days": 2,
   "top_referrers": 6,
   "top_paths": 4,
