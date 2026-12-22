@@ -1,0 +1,99 @@
+name: Export traffic
+
+on:
+  schedule:
+    # Minute, hour, day of month, month, day of week. Times are UTC.
+    - cron: '5 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: traffic-export
+  cancel-in-progress: false
+
+jobs:
+  export-traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Read settings
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("config.json"))
+          print("data_repo=" + c["data_repo"])
+          print("title=" + c.get("report_title", "GitHub Traffic Summary"))
+          print("email=" + str(bool(c.get("email_enabled", False))).lower())
+          print("report=" + str(bool(c.get("report_enabled", True))).lower())
+          PY
+
+      - name: Check out the data repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.cfg.outputs.data_repo }}
+          token: ${{ secrets.TRAFFIC_TOKEN }}
+          path: data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Export traffic data
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: python export_traffic.py --config config.json --data-dir data
+
+      - name: Build report
+        if: steps.cfg.outputs.report == 'true'
+        run: python report.py --data-dir data --config config.json
+
+      - name: Commit and push to the data repository
+        working-directory: data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -m "Update traffic data" || echo "No changes to commit"
+          git push
+
+      - name: Send summary by email
+        if: steps.cfg.outputs.email == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: ${{ steps.cfg.outputs.title }}
+          to: ${{ secrets.EMAIL_TO }}
+          from: ${{ secrets.EMAIL_FROM }}
+          body: file://data/LATEST_SUMMARY.txt
+
+      - name: Send failure email
+        if: failure() && steps.cfg.outputs.email == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: Traffic export failed
+          to: ${{ secrets.EMAIL_TO }}
+          from: ${{ secrets.EMAIL_FROM }}
+          body: |
+            The traffic export workflow failed.
+
+            Open the Actions tab of this repository and read the log.
+
+            Common causes: the access token has expired or lacks access, the
+            data repository name in config.json is wrong, or GitHub's API
+            could not be reached.

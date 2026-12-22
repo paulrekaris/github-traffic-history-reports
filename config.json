@@ -1,0 +1,19 @@
+{
+  "tracked_repo": "owner/repository-to-track",
+  "data_repo": "owner/data-repository",
+  "report_title": "GitHub Traffic Summary",
+  "timezone": "UTC",
+  "settle_days": 2,
+  "top_referrers": 6,
+  "top_paths": 4,
+  "exclude_referrers": [
+    "github.com"
+  ],
+  "email_enabled": false,
+  "report_enabled": true,
+  "spike_multiple": 2,
+  "spike_min_count": 10,
+  "spike_baseline_days": 28,
+  "weeks_shown": 8,
+  "new_referrer_days": 30
+}

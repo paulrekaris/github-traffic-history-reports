@@ -1,0 +1,6 @@
+{
+  "Government": ["\\.gov$", "\\.gov\\.[a-z]{2}$"],
+  "Academic": ["\\.edu$", "\\.edu\\.[a-z]{2}$", "\\.ac\\.[a-z]{2}$", "zenodo\\.org", "ssrn\\.com", "osf\\.io", "arxiv\\.org"],
+  "Media": ["reuters\\.com", "bbc\\.co\\.uk", "theguardian\\.com", "nytimes\\.com"],
+  "Social": ["twitter\\.com", "x\\.com", "linkedin\\.com", "reddit\\.com", "news\\.ycombinator\\.com"]
+}
