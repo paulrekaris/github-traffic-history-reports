@@ -1,14 +1,14 @@
 # Test results
 
-Automated tests were run on 22 December 2026 against commit `651cac7`. Two live runs on GitHub were made the same evening. This file was updated in the commit after the tests.
+Automated tests were run on 22 and 23 December 2026 against commit `39e0267`. Two live runs on GitHub were made the same evening. This file was updated in the commit after the tests.
 
-**31 of 32 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. Both live runs on GitHub succeeded.
+**34 of 35 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. Both live runs on GitHub succeeded.
 
 | Environment | Python | pandas | matplotlib | Result |
 |---|---|---|---|---|
-| Workflow version | 3.12.3 | 3.1.2 | 3.11.2 | 31 of 32 |
-| Newest Python | 3.13.18 | 3.0.5 | 3.11.2 | 31 of 32 |
-| Older libraries | 3.12.3 | 2.2.3 | 3.8.4 | 31 of 32 |
+| Workflow version | 3.12.3 | 3.1.2 | 3.11.2 | 34 of 35 |
+| Newest Python | 3.13.18 | 3.0.5 | 3.11.2 | 34 of 35 |
+| Older libraries | 3.12.3 | 2.2.3 | 3.8.4 | 34 of 35 |
 
 All automated runs were on Linux. The workflow uses Python 3.12. The older-library run uses the lowest versions that were tested, not the lowest the requirements file allows.
 
@@ -58,6 +58,7 @@ The setup step said to edit `config.json` but not where to do that on GitHub. Th
 - The collector and report builder are run as a user would run them, as separate processes, and their files are checked.
 - The report tests use 80 days of generated data with three days left out, one planted spike in views and one in clones.
 - Monthly totals in the report (T18) are checked against a separate sum of the CSV file, not against the report's own code.
+- Three further tests (T33 to T35) check the sample report, the sample summary and the README screenshots. The sample files are built from invented data and contain no real repository names. T35 rebuilds them in a temporary copy of the repository.
 - Run the tests yourself with `python tests/run_tests.py`. They need `pandas`, `requests`, `matplotlib` and `pyyaml`, and no token or network access.
 
 ## The one failing test (T28)
@@ -109,6 +110,9 @@ Two further defects were found and fixed while the report builder was first bein
 | T30 | Line charts are readable with one day of data | Date axis spans 10 days or fewer; points are marked | daily chart spans 6 days, cumulative chart 6 days; markers: ['None', 'o'] | PASS |
 | T31 | Line charts are readable with five days of data | Date axis spans 10 days or fewer; points are marked | daily chart spans 10 days, cumulative chart 10 days; markers: ['None', 'o'] | PASS |
 | T32 | Line charts with 60 days of data are drawn as plain lines | Axis spans about the data (60 to 70 days); no point markers | axis spans 65 days; markers: ['None'] | PASS |
+| T33 | Sample report and summary are labelled as sample data and contain no real names | Label present in both; no script or external image; no real repository, project or email text | label in report: True; scripts: False; real text found: none | PASS |
+| T34 | README shows the three screenshots and the sample summary text | Three PNG files exist and are linked; the summary block in the README matches examples/sample-summary.txt | images ok: [True, True, True]; summary block matches: True | PASS |
+| T35 | make_sample.py rebuilds the sample report and summary from generated data | Exit 0; both files written; report lists spikes, a missing day and new referrers | exit 0; files: True; sections found: True | PASS |
 | T24 | Workflow file is valid YAML with a five-field schedule | Parses; 5 cron fields | cron '5 11 * * *' | PASS |
 | T25 | Every secret the workflow uses is documented in the README | No secret missing | secrets: EMAIL_FROM, EMAIL_PASSWORD, EMAIL_TO, EMAIL_USERNAME, SMTP_PORT, SMTP_SERVER, TRAFFIC_TOKEN; missing: none | PASS |
 | T26 | Every setting in config.json is documented in the README | No setting missing | settings: 15; missing: none | PASS |
