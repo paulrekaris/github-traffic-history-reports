@@ -100,7 +100,7 @@ You need a GitHub account with push access to the repository you want to track.
 2. **Create an access token.** Go to github.com/settings/tokens, select Generate new token, then Tokens (classic). Give it a name, set an expiration (1 year is a sensible choice), tick `repo` and `workflow`, and generate it. Copy the token. GitHub shows it only once. GitHub's traffic data is available only to users with push access, which is why a token is needed.
 3. **Copy this repository.** Fork it, or create a new repository from these files, in your own account.
 4. **Add the secret.** In your copy, go to Settings, Secrets and variables, Actions, New repository secret. Name it `TRAFFIC_TOKEN` and paste the token.
-5. **Edit `config.json`.**
+5. **Edit `config.json`.** In your copy on GitHub, select `config.json` in the file list, select the pencil icon at the top right, make the changes below, then select Commit changes and commit directly to the main branch. The settings are:
    - `tracked_repo`: the repository to track, as `owner/name`.
    - `data_repo`: the data repository from step 1, as `owner/name`.
    - `timezone`: for example `Australia/Melbourne`. This sets the times shown in the report. GitHub's days are UTC.

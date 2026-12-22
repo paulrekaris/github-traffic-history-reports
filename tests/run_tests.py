@@ -281,6 +281,40 @@ def test_report(tmp):
     record("T23", "Report when the only row has blank figures", "Exit 0 (no crash)", f"exit {rc}; {out.strip().splitlines()[-1][:80]}", rc == 0)
 
 
+def test_charts():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("report", os.path.join(ROOT, "report.py"))
+    rep = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rep)
+
+    def frame(days):
+        idx = pd.date_range("2026-12-20", periods=days, freq="D")
+        return pd.DataFrame({"clones": [5] * days, "unique_cloners": [2] * days,
+                             "views": [9] * days, "unique_visitors": [3] * days}, index=idx)
+
+    for tid, label, days, want_marker, max_span in (
+            ("T30", "one day", 1, "o", 10), ("T31", "five days", 5, "o", 10)):
+        fig = rep.chart_daily(frame(days))
+        ax = fig.axes[0]
+        lo, hi = ax.get_xlim()
+        markers = {ln.get_marker() for ln in ax.lines if len(ln.get_xdata()) > 0}
+        fig2 = rep.chart_cumulative(frame(days))
+        lo2, hi2 = fig2.axes[0].get_xlim()
+        ok = (hi - lo) <= max_span and (hi2 - lo2) <= max_span and want_marker in markers
+        record(tid, f"Line charts are readable with {label} of data",
+               f"Date axis spans {max_span} days or fewer; points are marked",
+               f"daily chart spans {hi - lo:.0f} days, cumulative chart {hi2 - lo2:.0f} days; markers: {sorted(markers)}", ok)
+        import matplotlib.pyplot as plt
+        plt.close("all")
+
+    fig = rep.chart_daily(frame(60))
+    lo, hi = fig.axes[0].get_xlim()
+    record("T32", "Line charts with 60 days of data are drawn as plain lines",
+           "Axis spans about the data (60 to 70 days); no point markers",
+           f"axis spans {hi - lo:.0f} days; markers: {sorted({ln.get_marker() for ln in fig.axes[0].lines})}",
+           55 <= hi - lo <= 70 and all(ln.get_marker() in ("None", None, "") for ln in fig.axes[0].lines))
+
+
 def test_files():
     import yaml
     wf = yaml.safe_load(open(os.path.join(ROOT, ".github/workflows/traffic-export.yml")))
@@ -355,6 +389,7 @@ def main():
     try:
         test_collector(tmp)
         test_report(tmp)
+        test_charts()
         test_files()
         test_live_refusal(tmp)
     finally:

@@ -18,6 +18,7 @@ import sys
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -196,11 +197,28 @@ def fig_to_b64(fig):
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+def pad_axis(ax, cal):
+    """Give a short history a readable date axis and visible points."""
+    first, last = cal.index.min(), cal.index.max()
+    if (last - first).days < 6:
+        ax.set_xlim(first - pd.Timedelta(days=3), last + pd.Timedelta(days=3))
+        ax.xaxis.set_major_locator(matplotlib.dates.DayLocator())
+        ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%d %b"))
+
+
+def marker_for(cal):
+    return "o" if len(cal) <= 14 else None
+
+
 def chart_daily(cal):
     fig, ax = plt.subplots(figsize=(8, 3.4))
-    ax.plot(cal.index, cal["views"], color="#9ecae1", linewidth=1, label="Views (daily)")
+    m = marker_for(cal)
+    ax.plot(cal.index, cal["views"], color="#9ecae1", linewidth=1, marker=m, label="Views (daily)")
+    ax.plot(cal.index, cal["clones"], color="#fdae6b", linewidth=1, marker=m, label="Clones (daily)")
     ax.plot(cal.index, cal["views"].rolling(7, min_periods=3).mean(), color="#08519c", linewidth=2, label="Views (7-day average)")
     ax.plot(cal.index, cal["clones"].rolling(7, min_periods=3).mean(), color="#d95f0e", linewidth=2, label="Clones (7-day average)")
+    pad_axis(ax, cal)
+    ax.set_ylim(bottom=0)
     ax.set_ylabel("Count per day")
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
@@ -210,8 +228,11 @@ def chart_daily(cal):
 
 def chart_cumulative(cal):
     fig, ax = plt.subplots(figsize=(8, 3.0))
-    ax.plot(cal.index, cal["views"].fillna(0).cumsum(), color="#08519c", linewidth=2, label="Views")
-    ax.plot(cal.index, cal["clones"].fillna(0).cumsum(), color="#d95f0e", linewidth=2, label="Clones")
+    m = marker_for(cal)
+    ax.plot(cal.index, cal["views"].fillna(0).cumsum(), color="#08519c", linewidth=2, marker=m, label="Views")
+    ax.plot(cal.index, cal["clones"].fillna(0).cumsum(), color="#d95f0e", linewidth=2, marker=m, label="Clones")
+    pad_axis(ax, cal)
+    ax.set_ylim(bottom=0)
     ax.set_ylabel("Cumulative count")
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
@@ -321,7 +342,7 @@ def main():
     period = last_day.strftime("%Y-%m")
     scope = (
         f"{first_day.strftime('%d %b %Y')} to {last_day.strftime('%d %b %Y')} "
-        f"(days the figures describe, UTC). {recorded} of {total_days} days recorded."
+        f"(days the figures describe, UTC). {recorded} of {total_days} {'day' if total_days == 1 else 'days'} recorded."
     )
     notes = [
         "Views and clones are GitHub's counts, not readers. Clones include automated clones.",
@@ -381,7 +402,7 @@ def main():
         f.write(html_text)
     with open(os.path.join(out_dir, "latest.html"), "w", encoding="utf-8") as f:
         f.write(html_text)
-    print(f"Report written to {out_dir} ({recorded} of {total_days} days recorded)")
+    print(f"Report written to {out_dir} ({recorded} of {total_days} {'day' if total_days == 1 else 'days'} recorded)")
     return 0
 
 
