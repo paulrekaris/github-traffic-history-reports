@@ -1,5 +1,9 @@
 # GitHub Traffic History Reports
 
+<!-- Zenodo DOI badge placeholder. After the first release, replace XXXXXXX with the concept DOI number and remove the comment markers:
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
+
 Keeps a daily record of your repository's traffic, so you can report on it beyond GitHub's 14-day limit.
 
 ## Contents

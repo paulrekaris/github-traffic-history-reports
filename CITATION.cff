@@ -8,4 +8,5 @@ authors:
     orcid: "https://orcid.org/0009-0000-1338-9578"
 repository-code: "https://github.com/paulrekaris/github-traffic-history-reports"
 license: MIT
+# doi: "10.5281/zenodo.XXXXXXX"  # placeholder: add the Zenodo concept DOI after the first release
 abstract: "A daily archive of GitHub repository traffic data, kept beyond GitHub's 14-day limit."
