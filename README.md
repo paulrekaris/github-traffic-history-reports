@@ -15,6 +15,7 @@ Keeps a daily record of your repository's traffic, so you can report on it beyon
 - [The gap this fills](#the-gap-this-fills)
 - [Benefits](#benefits)
 - [Features](#features)
+- [What the output looks like](#what-the-output-looks-like)
 - [How it works](#how-it-works)
 - [Repository outline](#repository-outline)
 - [Setup](#setup)
@@ -66,6 +67,112 @@ A daily, exportable record in plain CSV files, with a readable summary each day.
   - Referrers first seen in the last 30 days, and the latest referrer and page rankings.
   - A completeness check that lists the days with no record.
 
+## What the output looks like
+
+All figures below are invented. They come from 80 days of generated sample data and are not real traffic. The sample includes a missed day, two spikes and two newly seen referrers, to show what the report flags.
+
+**Charts.** Daily views and clones with 7-day averages, and cumulative growth.
+
+![Sample report: daily and cumulative charts](docs/images/report-charts.png)
+
+**Tables.** Monthly and weekly totals, with the change from the previous month.
+
+![Sample report: monthly and weekly tables](docs/images/report-tables.png)
+
+**Sources.** Referrers, referrers first seen in the last 30 days, and the most viewed pages.
+
+![Sample report: referrers and pages](docs/images/report-sources.png)
+
+The full sample report is `examples/sample-report.html`. Download it and open it in a browser. It is a single file with no scripts or external links.
+
+**Daily summary.** This is the text that is saved each day and, if you switch email on, sent to you.
+
+```
+----------------------------------------------------------------------
+EXAMPLE PROJECT TRAFFIC SUMMARY (SAMPLE DATA, NOT REAL TRAFFIC)
+Tuesday, 22 December 2026
+Report generated: 4:03 PM UTC | Data through: Sunday, 20 December 2026
+Covers 12:00 AM Sun 20 Dec to 11:59 PM Sun 20 Dec (UTC)
+----------------------------------------------------------------------
+
+ACTIVITY FOR REPORTING PERIOD
+   25 clones (12 unique)
+   29 views (10 unique visitors)
+
+CLONE TRENDS (from daily counts)
+   7-day average: 38.0 clones/day (17.9 unique)
+   7-day total: 266 clones
+   14-day average: 36.2 clones/day (15.7 unique)
+
+VIEW TRENDS (from daily counts)
+   7-day average: 51.0 views/day (18.1 unique)
+   7-day total: 357 views
+   14-day average: 49.0 views/day (17.5 unique)
+
+KEY OBSERVATIONS
+   CATEGORISED REFERRERS: Social, Academic
+   ENGAGEMENT ALERT: New stars/forks detected
+
+INSTITUTIONAL TRAFFIC DETECTED
+
+   Social:
+      - news.ycombinator.com (24 views)
+      - reddit.com (51 views)
+
+   Academic:
+      - zenodo.org (73 views)
+
+ALL TRAFFIC SOURCES (Top 6)
+   1. github.com (246 views)
+   2. google.com (121 views)
+   3. news.ycombinator.com (24 views)
+   4. zenodo.org (73 views)
+   5. reddit.com (51 views)
+   6. duckduckgo.com (31 views)
+
+MOST VIEWED CONTENT
+   1. /example-owner/example-project (291 views)
+   2. /example-owner/example-project/blob/main/README.md (154 views)
+   3. /example-owner/example-project/tree/main/docs (84 views)
+   4. /example-owner/example-project/releases (52 views)
+----------------------------------------------------------------------
+
+14-DAY WINDOW (GitHub's rolling window)
+   Total clones: 506 | Unique: 1
+   Total views: 665 | Unique: 1
+   Note: This is GitHub's 14-day rolling window total
+
+Repository Engagement
+   Stars: 11 | Forks: 2 | Watchers: 6
+
+All-Time Stats (from daily tracking)
+   Days tracked: 80
+
+   Total clones recorded: 2,241
+   Total unique cloners recorded: 934
+   Average daily clones: 28.0
+   Average daily unique cloners: 11.7
+
+   Total views recorded: 3,474
+   Total unique views recorded: 1,149
+   Average daily views: 43.4
+   Average daily unique views: 14.4
+
+   Peak clone day: 2026-12-05 (240 clones)
+   Peak unique cloners day: 2026-12-05 (75 unique)
+   Peak view day: 2026-11-08 (198 views)
+   Peak unique views day: 2026-11-08 (45 unique)
+
+   Note: Calculated from daily counts, not rolling windows.
+   Unique totals are sums of daily uniques, so a returning visitor is counted each day.
+
+----------------------------------------------------------------------
+Manual check:
+https://github.com/example-owner/example-project/graphs/traffic
+```
+
+The sample files are rebuilt from invented data by `python examples/make_sample.py`. The three images were captured from `sample-report.html` in a browser.
+
 ## How it works
 
 A scheduled workflow runs the collector (`export_traffic.py`) once a day. It reads the traffic API for the repository you track, adds one row to each CSV in a separate data repository and writes the summary. The workflow then runs the report builder (`report.py`) over the whole history and commits the result. Nothing runs outside GitHub.
@@ -94,6 +201,11 @@ Two repositories are used:
 | `domains.example.json` | Referrer categories to copy and edit |
 | `requirements.txt` | Python packages |
 | `.github/workflows/traffic-export.yml` | The schedule and steps |
+| `examples/sample-report.html` | A sample report built from invented data |
+| `examples/sample-summary.txt` | A sample daily summary built from invented data |
+| `examples/make_sample.py` | Rebuilds the two sample files from generated data |
+| `examples/sample-config.json` | Neutral settings used to build the samples |
+| `docs/images/` | Screenshots of the sample report, used in this file |
 | `tests/run_tests.py` | The automated tests |
 | `tests/mock_github_api.py` | A local stand-in for GitHub's traffic API, used by the tests |
 | `TEST-RESULTS.md` | The results of the latest test run, with the defects found and what was not tested |

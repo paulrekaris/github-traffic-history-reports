@@ -349,6 +349,47 @@ def test_files():
     record("T28", "No em dashes, email addresses or project-specific text in tracked files (other than this test file)", "None found", f"{bad or 'none found'}", not bad)
 
 
+def test_samples(tmp):
+    ex = os.path.join(ROOT, "examples")
+    rep = open(os.path.join(ex, "sample-report.html"), encoding="utf-8").read()
+    summ = open(os.path.join(ex, "sample-summary.txt"), encoding="utf-8").read()
+    readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    rep_text = re.sub(r"base64,[A-Za-z0-9+/=]+", "", rep)  # chart data can contain any letters
+    bad = [w for w in ("paulrekaris", "TGA", "@") if w in rep_text or w in summ]
+    ok = ("sample data, not real traffic" in rep.lower() and "sample data, not real traffic" in summ.lower()
+          and "<script" not in rep and "src='http" not in rep and not bad)
+    record("T33", "Sample report and summary are labelled as sample data and contain no real names",
+           "Label present in both; no script or external image; no real repository, project or email text",
+           f"label in report: {'sample data, not real traffic' in rep.lower()}; scripts: {'<script' in rep}; real text found: {bad or 'none'}", ok)
+
+    names = ["report-charts.png", "report-tables.png", "report-sources.png"]
+    magic = []
+    for n in names:
+        pth = os.path.join(ROOT, "docs", "images", n)
+        magic.append(os.path.exists(pth) and open(pth, "rb").read(8) == b"\x89PNG\r\n\x1a\n" and f"docs/images/{n}" in readme)
+    in_block = summ.rstrip("\n") in readme
+    record("T34", "README shows the three screenshots and the sample summary text",
+           "Three PNG files exist and are linked; the summary block in the README matches examples/sample-summary.txt",
+           f"images ok: {magic}; summary block matches: {in_block}", all(magic) and in_block)
+
+    work = os.path.join(tmp, "sample_repo")
+    os.makedirs(work)
+    for f in ("export_traffic.py", "report.py", "domains.example.json"):
+        shutil.copy(os.path.join(ROOT, f), work)
+    shutil.copytree(ex, os.path.join(work, "examples"))
+    for f in ("sample-report.html", "sample-summary.txt"):
+        os.remove(os.path.join(work, "examples", f))
+    rc, out = run([os.path.join(work, "examples", "make_sample.py")], cwd=work)
+    r2 = os.path.join(work, "examples", "sample-report.html")
+    s2 = os.path.join(work, "examples", "sample-summary.txt")
+    good = rc == 0 and os.path.exists(r2) and os.path.exists(s2)
+    txt = open(r2, encoding="utf-8").read() if good else ""
+    good = good and "Spikes in views" in txt and "Days with no record" in txt and "Referrers first seen" in txt
+    record("T35", "make_sample.py rebuilds the sample report and summary from generated data",
+           "Exit 0; both files written; report lists spikes, a missing day and new referrers",
+           f"exit {rc}; files: {os.path.exists(r2) and os.path.exists(s2)}; sections found: {good}", good, out[-300:] if not good else "")
+
+
 def test_live_refusal(tmp):
     cfg = os.path.join(tmp, "config.json")
     write_config(cfg, tracked_repo="octocat/Hello-World")
@@ -391,6 +432,7 @@ def main():
         test_report(tmp)
         test_charts()
         test_files()
+        test_samples(tmp)
         test_live_refusal(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

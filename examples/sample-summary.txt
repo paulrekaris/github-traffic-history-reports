@@ -1,0 +1,81 @@
+----------------------------------------------------------------------
+EXAMPLE PROJECT TRAFFIC SUMMARY (SAMPLE DATA, NOT REAL TRAFFIC)
+Tuesday, 22 December 2026
+Report generated: 4:03 PM UTC | Data through: Sunday, 20 December 2026
+Covers 12:00 AM Sun 20 Dec to 11:59 PM Sun 20 Dec (UTC)
+----------------------------------------------------------------------
+
+ACTIVITY FOR REPORTING PERIOD
+   25 clones (12 unique)
+   29 views (10 unique visitors)
+
+CLONE TRENDS (from daily counts)
+   7-day average: 38.0 clones/day (17.9 unique)
+   7-day total: 266 clones
+   14-day average: 36.2 clones/day (15.7 unique)
+
+VIEW TRENDS (from daily counts)
+   7-day average: 51.0 views/day (18.1 unique)
+   7-day total: 357 views
+   14-day average: 49.0 views/day (17.5 unique)
+
+KEY OBSERVATIONS
+   CATEGORISED REFERRERS: Social, Academic
+   ENGAGEMENT ALERT: New stars/forks detected
+
+INSTITUTIONAL TRAFFIC DETECTED
+
+   Social:
+      - news.ycombinator.com (24 views)
+      - reddit.com (51 views)
+
+   Academic:
+      - zenodo.org (73 views)
+
+ALL TRAFFIC SOURCES (Top 6)
+   1. github.com (246 views)
+   2. google.com (121 views)
+   3. news.ycombinator.com (24 views)
+   4. zenodo.org (73 views)
+   5. reddit.com (51 views)
+   6. duckduckgo.com (31 views)
+
+MOST VIEWED CONTENT
+   1. /example-owner/example-project (291 views)
+   2. /example-owner/example-project/blob/main/README.md (154 views)
+   3. /example-owner/example-project/tree/main/docs (84 views)
+   4. /example-owner/example-project/releases (52 views)
+----------------------------------------------------------------------
+
+14-DAY WINDOW (GitHub's rolling window)
+   Total clones: 506 | Unique: 1
+   Total views: 665 | Unique: 1
+   Note: This is GitHub's 14-day rolling window total
+
+Repository Engagement
+   Stars: 11 | Forks: 2 | Watchers: 6
+
+All-Time Stats (from daily tracking)
+   Days tracked: 80
+
+   Total clones recorded: 2,241
+   Total unique cloners recorded: 934
+   Average daily clones: 28.0
+   Average daily unique cloners: 11.7
+
+   Total views recorded: 3,474
+   Total unique views recorded: 1,149
+   Average daily views: 43.4
+   Average daily unique views: 14.4
+
+   Peak clone day: 2026-12-05 (240 clones)
+   Peak unique cloners day: 2026-12-05 (75 unique)
+   Peak view day: 2026-11-08 (198 views)
+   Peak unique views day: 2026-11-08 (45 unique)
+
+   Note: Calculated from daily counts, not rolling windows.
+   Unique totals are sums of daily uniques, so a returning visitor is counted each day.
+
+----------------------------------------------------------------------
+Manual check:
+https://github.com/example-owner/example-project/graphs/traffic

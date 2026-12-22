@@ -1,0 +1,17 @@
+{
+  "tracked_repo": "example-owner/example-project",
+  "data_repo": "example-owner/example-traffic-data",
+  "report_title": "Example Project Traffic Summary (sample data, not real traffic)",
+  "timezone": "UTC",
+  "settle_days": 2,
+  "top_referrers": 6,
+  "top_paths": 4,
+  "exclude_referrers": ["github.com"],
+  "email_enabled": false,
+  "report_enabled": true,
+  "spike_multiple": 2,
+  "spike_min_count": 10,
+  "spike_baseline_days": 28,
+  "weeks_shown": 8,
+  "new_referrer_days": 30
+}
