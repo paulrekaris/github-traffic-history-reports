@@ -379,3 +379,5 @@ python tests/run_tests.py
 ## Licence and citation
 
 Released under the MIT licence (see `LICENSE`). To cite it, see `CITATION.cff`.
+
+Author: Paul Rekaris, [ORCID 0009-0000-1338-9578](https://orcid.org/0009-0000-1338-9578).
