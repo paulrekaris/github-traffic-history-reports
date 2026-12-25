@@ -35,15 +35,15 @@ See the [README](README.md) for setup.
 
 | Tool | Type | Runs as | Where the history is kept | Data recorded | Output |
 |---|---|---|---|---|---|
-| This tool | Archive and reporting | GitHub Actions | CSV files in a separate data repository | Views, clones, referrers, pages, stars, forks, watchers | Daily text summary, HTML and markdown reports, optional email |
-| github-repo-stats (jgehrcke) | Archive and reporting | GitHub Action | Git, on a data branch | Views, clones, referrers | HTML and PDF reports |
-| github-traffic-archiver (groda) | Archive, multiple repositories | GitHub Action | A central private repository, as CSV files | Clones, views | CSV files |
-| repostats (wumphlett) | Archive with README charts | GitHub Action, or run locally | Your repository, in a folder you choose | Views, clones | ASCII charts in your README |
-| github-traffic-tracker (djdarcy) | Dashboard | GitHub Actions | A gist | Clones, views, downloads, stars, forks, referrers, popular paths | Dashboard and badges |
-| github-traffic-dashboard (soul-traveller) | Dashboard, multiple repositories | GitHub Actions | A `history.json` file in the dashboard repository | Clones, views, referrers | Graphs and statistics in the README |
-| metrics (ccp-nc) | Archive | GitHub Actions | JSON files, with a CSV summary | Views, clones, referrers, popular paths | Summary CSV |
-| GTH (betaBison) | Archive, analysis and email | Python modules you run | Per-repository history logs | Traffic history, with star and fork changes | Plots and automatic emails |
-| ghstats (vladkens) | Self-hosted dashboard | Docker app | A SQLite database | Views, clones, stars, forks, issues, pull requests | Dashboard and JSON API |
+| [This tool](README.md) | Archive and reporting | GitHub Actions | CSV files in a separate data repository | Views, clones, referrers, pages, stars, forks, watchers | Daily text summary, HTML and markdown reports, optional email |
+| [github-repo-stats](https://github.com/jgehrcke/github-repo-stats) (jgehrcke) | Archive and reporting | GitHub Action | Git, on a data branch | Views, clones, referrers | HTML and PDF reports |
+| [github-traffic-archiver](https://github.com/groda/github-traffic-archiver) (groda) | Archive, multiple repositories | GitHub Action | A central private repository, as CSV files | Clones, views | CSV files |
+| [repostats](https://github.com/wumphlett/repostats) (wumphlett) | Archive with README charts | GitHub Action, or run locally | Your repository, in a folder you choose | Views, clones | ASCII charts in your README |
+| [github-traffic-tracker](https://pypi.org/project/github-traffic-tracker/) (djdarcy) | Dashboard | GitHub Actions | A gist | Clones, views, downloads, stars, forks, referrers, popular paths | Dashboard and badges |
+| [github-traffic-dashboard](https://soul-traveller.github.io/github-traffic-dashboard/) (soul-traveller) | Dashboard, multiple repositories | GitHub Actions | A `history.json` file in the dashboard repository | Clones, views, referrers | Graphs and statistics in the README |
+| [metrics](https://github.com/ccp-nc/metrics) (ccp-nc) | Archive | GitHub Actions | JSON files, with a CSV summary | Views, clones, referrers, popular paths | Summary CSV |
+| [GTH](https://gth.readthedocs.io/) (betaBison) | Archive, analysis and email | Python modules you run | Per-repository history logs | Traffic history, with star and fork changes | Plots and automatic emails |
+| [ghstats](https://github.com/vladkens/ghstats) (vladkens) | Self-hosted dashboard | Docker app | A SQLite database | Views, clones, stars, forks, issues, pull requests | Dashboard and JSON API |
 
 A missing item in a column does not mean the project lacks the feature. It means the project's page did not say, or I did not check.
 
