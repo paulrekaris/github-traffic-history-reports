@@ -113,11 +113,11 @@ Two further defects were found and fixed while the report builder was first bein
 | T33 | Sample report and summary are labelled as sample data and contain no real names | Label present in both; no script or external image; no real repository, project or email text | label in report: True; scripts: False; real text found: none | PASS |
 | T34 | README shows the three screenshots and the sample summary text | Three PNG files exist and are linked; the summary block in the README matches examples/sample-summary.txt | images ok: [True, True, True]; summary block matches: True | PASS |
 | T35 | make_sample.py rebuilds the sample report and summary from generated data | Exit 0; both files written; report lists spikes, a missing day and new referrers | exit 0; files: True; sections found: True | PASS |
-| T36 | Every relative link and in-page link in the README resolves | No broken link | links checked: 50; broken: none | PASS |
+| T36 | Every relative link and in-page link in the README resolves | No broken link | links checked: 52; broken: none | PASS |
 | T24 | Workflow file is valid YAML with a five-field schedule | Parses; 5 cron fields | cron '5 11 * * *' | PASS |
 | T25 | Every secret the workflow uses is documented in the README | No secret missing | secrets: EMAIL_FROM, EMAIL_PASSWORD, EMAIL_TO, EMAIL_USERNAME, SMTP_PORT, SMTP_SERVER, TRAFFIC_TOKEN; missing: none | PASS |
 | T26 | Every setting in config.json is documented in the README | No setting missing | settings: 15; missing: none | PASS |
-| T27 | Every top-level file is named in the README outline | No file unlisted | files: 11; unlisted: none | PASS |
+| T27 | Every top-level file is named in the README outline | No file unlisted | files: 12; unlisted: none | PASS |
 | T28 | No em dashes, email addresses or project-specific text in tracked files (other than this test file) | None found | ['config.json (personal or project-specific text)'] | FAIL |
 | T29 | Real GitHub API (api.github.com) with a token that has no traffic access to the repository | Exit 1; GitHub's 403 is reported clearly; nothing written | exit 1; API request failed: 403 Client Error: Forbidden for url: https://api.github.com/repos/octocat/Hello-World/traf | PASS |
 
