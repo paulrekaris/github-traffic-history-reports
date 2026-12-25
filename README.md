@@ -46,6 +46,8 @@ GitHub shows traffic for the last 14 days and then discards it. This tool saves 
 
 A daily, exportable record in plain CSV files, with a readable summary each day. You can make your own reports from it, such as monthly totals, page trends and referrer changes, which GitHub's own reports cannot give you.
 
+For other tools that archive GitHub traffic, and where this one differs, see [COMPARISON.md](COMPARISON.md).
+
 ## Benefits
 
 1. **A permanent history.** Figures are kept after GitHub drops them.
@@ -223,6 +225,7 @@ Two repositories are used:
 | [`tests/run_tests.py`](tests/run_tests.py) | The automated tests |
 | [`tests/mock_github_api.py`](tests/mock_github_api.py) | A local stand-in for GitHub's traffic API, used by the tests |
 | [`TEST-RESULTS.md`](TEST-RESULTS.md) | The results of the latest test run, with the defects found and what was not tested |
+| [`COMPARISON.md`](COMPARISON.md) | Other GitHub traffic archiving tools, and where this tool differs |
 
 ## Setup
 
