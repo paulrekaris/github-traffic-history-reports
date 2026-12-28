@@ -4,6 +4,8 @@ Automated tests were run on 22 and 23 December 2026 against commit `c577054`. Tw
 
 **35 of 36 automated tests passed in each of three environments.** The one failure (T28) is expected for now and is explained below. Both live runs on GitHub succeeded.
 
+**Update, 28 December 2026.** `config.json` was reset to neutral values (commit `dc8b526`) and the tests were run again in one environment (Linux, Python 3.13). All 36 of 36 passed, including T28. The three-environment results below are from 22 and 23 December and are kept as the record of that run.
+
 | Environment | Python | pandas | matplotlib | Result |
 |---|---|---|---|---|
 | Workflow version | 3.12.3 | 3.1.2 | 3.11.2 | 35 of 36 |
@@ -61,9 +63,9 @@ The setup step said to edit `config.json` but not where to do that on GitHub. Th
 - Four further tests (T33 to T36) check the sample report, the sample summary, the README screenshots and that every link in the README resolves. The sample files are built from invented data and contain no real repository names. T35 rebuilds them in a temporary copy of the repository.
 - Run the tests yourself with `python tests/run_tests.py`. They need `pandas`, `requests`, `matplotlib` and `pyyaml`, and no token or network access.
 
-## The one failing test (T28)
+## The T28 failure (resolved)
 
-T28 checks that no tracked file contains project-specific text. It fails because `config.json` currently holds the settings used for the live run, which name the author's audit repository. This is expected while the live test continues. `config.json` must be reset to the neutral values before the repository is made public. T28 should then pass.
+T28 failed in the 22 and 23 December runs because `config.json` held the settings of the live test, which named the author's audit repository. It was reset to neutral values on 28 December 2026 (commit `dc8b526`), before the repository was made public, and T28 now passes.
 
 ## Defects found
 
@@ -121,20 +123,25 @@ Two further defects were found and fixed while the report builder was first bein
 | T28 | No em dashes, email addresses or project-specific text in tracked files (other than this test file) | None found | ['config.json (personal or project-specific text)'] | FAIL |
 | T29 | Real GitHub API (api.github.com) with a token that has no traffic access to the repository | Exit 1; GitHub's 403 is reported clearly; nothing written | exit 1; API request failed: 403 Client Error: Forbidden for url: https://api.github.com/repos/octocat/Hello-World/traf | PASS |
 
+## Scheduled runs
+
+The daily schedule fired on 23, 24, 25, 26 and 27 December 2026, and every run succeeded. By 28 December the data repository held six days (data dates 20 to 25 December), with no missing days and no warnings in the summary.
+
+The six days were compared with a separate, long-running archive of the same repository's traffic. Daily clones, unique cloners, views and unique visitors matched exactly for every day. The scheduled test was then switched off on 28 December 2026, so that the repository could be made public with neutral settings.
+
 ## What has not been tested
 
 These are untested, so none of them should be assumed to work.
 
-1. **A scheduled run.** The live run was started by hand. The daily schedule has not yet fired for this tool, and GitHub may delay it. A second recorded day is needed to see a row appended and trends begin.
-2. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
-3. **Token renewal, as the README words it.** The token was renewed by regenerating it, which is quicker than the README's delete-and-create steps, and the run passed afterwards. The README's own steps have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
-4. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
-5. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
-6. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
-7. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
-8. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
-9. **The one-run-at-a-time setting** in the workflow.
+1. **Email.** No message has been sent through any provider. The email steps use the `dawidd6/action-send-mail` action and have not been run in this version.
+2. **Token renewal, as the README words it.** The token was renewed by regenerating it, which is quicker than the README's delete-and-create steps, and the run passed afterwards. The README's own steps have not been followed. The setup steps were followed once, with a classic token that had `repo` and `workflow` ticked. It has not been checked whether `workflow` is needed.
+3. **A new user.** The setup was followed by the author, with guidance. Nobody unfamiliar with the tool has used the README alone.
+4. **Other systems and versions.** Windows and macOS, Python versions other than 3.12 and 3.13, and libraries older than pandas 2.2.3 and matplotlib 3.8.4.
+5. **Long histories.** Nothing longer than 80 days of data, and nothing across a year boundary.
+6. **Daylight saving.** Report times are labelled in the configured timezone. Behaviour across a daylight saving change has not been checked.
+7. **GitHub behaviour over time.** The 60-day switch-off of scheduled workflows in inactive public repositories, late or skipped scheduled runs, and any change GitHub makes to the API.
+8. **The one-run-at-a-time setting** in the workflow.
 
 ## Next steps
 
-Let the schedule run for at least two days and add the results here. Then test email if it is wanted, and reset `config.json` to the neutral values before the repository is made public.
+Test email if it is wanted, follow the README's token renewal steps the next time a token expires, and ask someone unfamiliar with the tool to set it up from the README alone.
