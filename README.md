@@ -1,10 +1,6 @@
 # GitHub Traffic History Reports
 
-<!-- Zenodo DOI badge placeholder. After the first release, replace XXXXXXX with the concept DOI number and remove the comment markers:
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
-
-[![GitHub last commit](https://img.shields.io/github/last-commit/paulrekaris/github-traffic-history-reports)](https://github.com/paulrekaris/github-traffic-history-reports/commits/main) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt) [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--1338--9578-green.svg)](https://orcid.org/0009-0000-1338-9578)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25702044.svg)](https://doi.org/10.5281/zenodo.25702044) [![Release](https://img.shields.io/github/v/release/paulrekaris/github-traffic-history-reports)](https://github.com/paulrekaris/github-traffic-history-reports/releases) [![GitHub last commit](https://img.shields.io/github/last-commit/paulrekaris/github-traffic-history-reports)](https://github.com/paulrekaris/github-traffic-history-reports/commits/main) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt) [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--1338--9578-green.svg)](https://orcid.org/0009-0000-1338-9578)
 
 Keeps a daily record of your repository's traffic, so you can report on it beyond GitHub's 14-day limit.
 

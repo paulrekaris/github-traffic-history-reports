@@ -9,5 +9,5 @@ authors:
     affiliation: "Independent researcher"
 repository-code: "https://github.com/paulrekaris/github-traffic-history-reports"
 license: MIT
-# doi: "10.5281/zenodo.XXXXXXX"  # placeholder: add the Zenodo concept DOI after the first release
+doi: "10.5281/zenodo.25702044"
 abstract: "A daily archive of GitHub repository traffic data, kept beyond GitHub's 14-day limit."
