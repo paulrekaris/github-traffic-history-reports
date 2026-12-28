@@ -6,6 +6,7 @@ authors:
   - family-names: "Rekaris"
     given-names: "Paul"
     orcid: "https://orcid.org/0009-0000-1338-9578"
+    affiliation: "Independent researcher"
 repository-code: "https://github.com/paulrekaris/github-traffic-history-reports"
 license: MIT
 # doi: "10.5281/zenodo.XXXXXXX"  # placeholder: add the Zenodo concept DOI after the first release
