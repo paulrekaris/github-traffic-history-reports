@@ -373,7 +373,7 @@ python tests/run_tests.py
 - The token has broad access. Treat it as a password and never commit it.
 - The backup files grow every day, so the data repository gets larger over time.
 - It tracks one repository, and it does not measure downloads from other sites.
-- This version has been tested against a simulated GitHub API, not yet on a live repository. An earlier version of the workflow has run daily on the author's own repository. The email step has not been tested with every provider.
+- This version has been tested against a simulated GitHub API and on a live repository, with scheduled daily runs over five days that matched an independent archive of the same traffic. It has not been run for long periods or across a year boundary. The email step has not been tested with every provider.
 
 ## Licence and citation
 

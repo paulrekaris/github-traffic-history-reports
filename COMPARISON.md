@@ -105,7 +105,7 @@ Several of the tools above also analyse the accumulated data. The points below a
 
 - It records the day two days earlier, because GitHub's latest day is not settled.
 - The report lists days with no record, and the daily summary warns when GitHub's data is missing or ends early. A gap is shown as a gap, not as zero traffic.
-- The tests run against a local stand-in for GitHub's API. [TEST-RESULTS.md](TEST-RESULTS.md) lists every test, the defects the tests found and what was not tested. This version has been tested against that simulated API and not yet on a live repository.
+- The tests run against a local stand-in for GitHub's API. [TEST-RESULTS.md](TEST-RESULTS.md) lists every test, the defects the tests found and what was not tested. This version has been tested against that simulated API and on a live repository over several days.
 - The README lists the limits of the tool's own reports, such as summed daily unique counts.
 
 **Analysis of the history**
